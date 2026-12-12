@@ -1,0 +1,212 @@
+// Paus data model. SQLite for the MVP; uses String + zod-validated unions
+// instead of Prisma enums so it can move to Postgres unchanged.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// ───────────── Better Auth tables ─────────────
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+
+  familyId String?
+  family   Family? @relation(fields: [familyId], references: [id], onDelete: SetNull)
+
+  @@index([familyId])
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+// ───────────── Paus domain ─────────────
+
+model Family {
+  id                     String   @id @default(cuid())
+  name                   String
+  yellowAutoClearMinutes Int      @default(10)
+  redReminderMinutes     Int      @default(20)
+  createdAt              DateTime @default(now())
+
+  guardians     User[]
+  children      Child[]
+  displays      DisplayDevice[]
+  pairingCodes  PairingCode[]
+  invites       Invite[]
+  taskTemplates TaskTemplate[]
+}
+
+model Child {
+  id             String   @id @default(cuid())
+  familyId       String
+  family         Family   @relation(fields: [familyId], references: [id], onDelete: Cascade)
+  displayName    String // first name or nickname, max 30 chars
+  avatarEmoji    String   @default("🦊")
+  avatarColor    String   @default("sky") // key from a fixed palette
+  birthYear      Int?
+  theme          String   @default("faces") // "faces" | "weather" | "traffic"
+  allowRed       Boolean  @default(true)
+  lowStimulation Boolean  @default(false)
+  currentStatus  String   @default("green") // cache of open episode
+  starCount      Int      @default(0) // cache of sum(StarEvent.amount)
+  sortOrder      Int      @default(0)
+  createdAt      DateTime @default(now())
+
+  episodes Episode[]
+  stars    StarEvent[]
+
+  @@index([familyId])
+}
+
+model Episode {
+  id             String    @id @default(cuid())
+  childId        String
+  child          Child     @relation(fields: [childId], references: [id], onDelete: Cascade)
+  status         String // "yellow" | "red"
+  note           String? // PRIVATE: never sent to displays
+  startedById    String
+  startedAt      DateTime  @default(now())
+  reminderSentAt DateTime?
+  endedAt        DateTime?
+  endedById      String? // null when ended by system
+  endReason      String? // "manual" | "repaired" | "escalated" | "auto_timeout"
+
+  tasks EpisodeTask[]
+
+  @@index([childId, endedAt])
+}
+
+model TaskTemplate {
+  id        String   @id @default(cuid())
+  familyId  String
+  family    Family   @relation(fields: [familyId], references: [id], onDelete: Cascade)
+  title     String // Swedish, max 60 chars
+  icon      String // emoji for the MVP
+  isActive  Boolean  @default(true)
+  sortOrder Int      @default(0)
+  // reserved for visual-support mode (phase 9): steps JSON, imageUrl
+  createdAt DateTime @default(now())
+
+  @@index([familyId])
+}
+
+model EpisodeTask {
+  id           String    @id @default(cuid())
+  episodeId    String
+  episode      Episode   @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+  templateId   String?
+  title        String // copied from template at assignment time
+  icon         String
+  state        String    @default("todo") // "todo" | "pending_approval" | "approved"
+  markedDoneAt DateTime?
+  approvedAt   DateTime?
+  approvedById String?
+  sortOrder    Int       @default(0)
+
+  @@index([episodeId])
+}
+
+model StarEvent {
+  id        String   @id @default(cuid())
+  childId   String
+  child     Child    @relation(fields: [childId], references: [id], onDelete: Cascade)
+  givenById String
+  amount    Int      @default(1) // negative values reserved for future reward redemption
+  reason    String?
+  createdAt DateTime @default(now())
+
+  @@index([childId, createdAt])
+}
+
+model DisplayDevice {
+  id         String    @id @default(cuid())
+  familyId   String
+  family     Family    @relation(fields: [familyId], references: [id], onDelete: Cascade)
+  name       String    @default("Skärm")
+  tokenHash  String    @unique // sha256 of the device token
+  createdAt  DateTime  @default(now())
+  lastSeenAt DateTime?
+  revokedAt  DateTime?
+
+  @@index([familyId])
+}
+
+model PairingCode {
+  id          String    @id @default(cuid())
+  familyId    String
+  family      Family    @relation(fields: [familyId], references: [id], onDelete: Cascade)
+  codeHash    String // hmac-sha256(code, PAUS_SECRET)
+  expiresAt   DateTime
+  usedAt      DateTime?
+  createdById String
+
+  @@index([codeHash])
+}
+
+model Invite {
+  id          String    @id @default(cuid())
+  familyId    String
+  family      Family    @relation(fields: [familyId], references: [id], onDelete: Cascade)
+  tokenHash   String    @unique
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  createdById String
+}

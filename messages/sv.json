@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "title": "Paus",
+    "description": "Paus hjälper föräldrar att ta en paus i stället för att höja rösten – och barn att reparera tillsammans."
+  },
+  "status": {
+    "green": "Allt är bra",
+    "yellow": "Vi tar en paus",
+    "red": "Dags att reparera"
+  },
+  "pause": {
+    "button": "Jag behöver en paus",
+    "breatheIn": "Andas in…",
+    "breatheOut": "Andas ut…",
+    "skip": "Hoppa över",
+    "chooseChild": "Vem gäller det?",
+    "yellow": "Gul – en paus",
+    "red": "Röd – dags att reparera",
+    "calm": "Avbryt – jag är lugn nu",
+    "calmPraise": "Bra jobbat att stanna upp."
+  },
+  "task": {
+    "done": "Klar!",
+    "waiting": "Väntar på en vuxen",
+    "approve": "Godkänn",
+    "notYet": "Inte än"
+  },
+  "star": {
+    "give": "Ge en stjärna"
+  },
+  "episode": {
+    "end": "Avsluta – tillbaka till grönt",
+    "reminder": "Rött har varat i {minutes} min. Dags att avsluta?"
+  },
+  "display": {
+    "pair": {
+      "title": "Koppla skärmen",
+      "code": "Skriv in koden från appen"
+    },
+    "seeTasks": "Se uppgifter",
+    "back": "Tillbaka"
+  },
+  "landing": {
+    "tagline": "Ett lugnare sätt att hantera svåra stunder.",
+    "intro": "När ilskan växer trycker du på en stor knapp, andas en stund och väljer sedan i lugn och ro vad som händer. Barnen ser på en skärm hemma vad som gäller – och hur de kan reparera.",
+    "register": "Skapa konto",
+    "login": "Logga in",
+    "openDisplay": "Öppna skärmläge",
+    "privacy": "Integritet"
+  }
+}
