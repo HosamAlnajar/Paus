@@ -86,8 +86,8 @@ function Weather({ status }: { status: Status }) {
       {status === "green" && <Sun cx={50} cy={50} r={20} />}
       {status === "yellow" && (
         <>
-          <Sun cx={40} cy={40} r={16} />
-          <Cloud x={30} y={38} color="#ffffff" />
+          <Sun cx={38} cy={38} r={15} />
+          <Cloud x={22} y={38} color="#ffffff" />
         </>
       )}
       {status === "red" && (

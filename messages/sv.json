@@ -17,7 +17,23 @@
     "yellow": "Gul – en paus",
     "red": "Röd – dags att reparera",
     "calm": "Avbryt – jag är lugn nu",
-    "calmPraise": "Bra jobbat att stanna upp."
+    "calmPraise": "Bra jobbat att stanna upp.",
+    "title": "Paus",
+    "breatheTitle": "Andas med cirkeln",
+    "cycle": "Andetag {n} av {total}",
+    "chooseAction": "Vad behövs nu?",
+    "yellowHint": "En stund av lugn. Blir grönt igen av sig självt.",
+    "redHint": "Barnet får uppgifter för att reparera.",
+    "calmHint": "Ingen ändring. Det är också ett bra val.",
+    "chooseTasks": "Välj uppgifter (högst {max})",
+    "tasksOptional": "Du kan också välja inga uppgifter.",
+    "noteLabel": "Privat anteckning (valfritt)",
+    "notePlaceholder": "Vad hände? Syns bara för vuxna.",
+    "confirmRed": "Sätt rött",
+    "confirmYellow": "Sätt gult",
+    "updated": "Klart. Skärmen visar nu den nya statusen.",
+    "backHome": "Till startsidan",
+    "redNotAllowed": "Rött är avstängt för {name}."
   },
   "task": {
     "done": "Klar!",
@@ -26,7 +42,9 @@
     "notYet": "Inte än"
   },
   "star": {
-    "give": "Ge en stjärna"
+    "give": "Ge en stjärna",
+    "reasonLabel": "Anledning (valfritt)",
+    "reasonPlaceholder": "Till exempel: hjälpte sin syster"
   },
   "episode": {
     "end": "Avsluta – tillbaka till grönt",
@@ -210,7 +228,27 @@
   "dashboard": {
     "title": "Hem",
     "empty": "Lägg till ett barn under Inställningar för att komma igång.",
-    "stars": "{count, plural, one {# stjärna} other {# stjärnor}}"
+    "stars": "{count, plural, one {# stjärna} other {# stjärnor}}",
+    "pending": "Väntar på godkännande",
+    "pendingItem": "{name}: {title}",
+    "taskPendingToast": "{name} säger att uppgiften är klar: {title}",
+    "repairedToast": "{name} har reparerat – tillbaka till grönt!",
+    "reminderToast": "{name}: rött har varat i {minutes} min.",
+    "keep": "Behåll",
+    "yellow": "Gul",
+    "red": "Röd",
+    "green": "Grön",
+    "setYellow": "Sätt gult för {name}",
+    "setRed": "Sätt rött för {name}",
+    "setGreen": "Sätt grönt för {name}",
+    "giveStar": "Ge {name} en stjärna",
+    "starWithReason": "Stjärna med anledning",
+    "starGiven": "⭐ till {name}!",
+    "ended": "{name} är tillbaka på grönt.",
+    "tasksProgress": "{done} av {total} uppgifter klara",
+    "details": "Detaljer för {name}",
+    "since": "sedan {time}",
+    "noteLabel": "Anteckning"
   },
   "displays": {
     "title": "Skärmar",
@@ -243,5 +281,33 @@
     "moveDown": "Flytta ner {title}",
     "editLabel": "Ändra {title}",
     "deleteLabel": "Ta bort {title}"
+  },
+  "childPage": {
+    "title": "{name}",
+    "status": "Status",
+    "currentEpisode": "Pågående",
+    "noEpisode": "Allt är bra just nu.",
+    "tasks": "Uppgifter",
+    "note": "Privat anteckning",
+    "startedBy": "Startad av {name}",
+    "recent": "Senaste händelserna",
+    "recentEmpty": "Inga händelser än.",
+    "stars": "Stjärnor",
+    "starsEmpty": "Inga stjärnor än – leta efter något bra att uppmärksamma!",
+    "givenBy": "av {name}",
+    "endReasons": {
+      "manual": "avslutad",
+      "repaired": "reparerad",
+      "escalated": "blev röd",
+      "auto_timeout": "blev grön av sig själv"
+    },
+    "ongoing": "pågår",
+    "duration": "{minutes} min",
+    "edit": "Ändra barnets inställningar",
+    "taskStates": {
+      "todo": "Inte klar",
+      "pending_approval": "Väntar på godkännande",
+      "approved": "Godkänd"
+    }
   }
 }

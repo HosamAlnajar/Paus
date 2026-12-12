@@ -60,3 +60,18 @@ Decisions made where PROJECT_SPEC.md was silent or had to be adapted.
   3×2 in landscape and 2×3 in portrait.
 - The status domain, status/task/star services and their tests were written in this phase because
   the display endpoints depend on them; the guardian UI for them follows in phases 3–5.
+
+## Phases 3–5
+- **red → yellow is rejected** (not in the state machine). The UI hides "Gul" while a child is red;
+  the only way out of red is "Avsluta" or all tasks approved.
+- **Setting the current status again is a no-op** (keeps the single open episode, does not add tasks).
+- **Approve from `todo`** is allowed (a guardian may approve a task the child has not tapped yet).
+- **Undo of "Avsluta"** reopens the same episode (with its tasks) if it was ended manually within
+  15 s server-side (the toast shows 5 s) and the child has no newer episode.
+- **Red reminder banner** is computed both server-side (`reminderDue`) and client-side from
+  `startedAt` + `redReminderMinutes`, so it appears on every open dashboard on time. "Behåll"
+  hides it for that episode in the current tab only.
+- **Star with reason** is a separate "⭐＋" button (instead of long-press, which is hard to
+  discover and conflicts with text selection on phones).
+- The red-tile "Röd" button opens the same task/note picker as the pause flow.
+- **Episode note** is allowed on yellow as well as red; it is only ever sent to guardians.
