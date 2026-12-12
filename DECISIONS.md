@@ -22,3 +22,19 @@ Decisions made where PROJECT_SPEC.md was silent or had to be adapted.
   radix/sonner/motion set inline style attributes. No `upgrade-insecure-requests` (would break the
   plain-HTTP LAN demo). HSTS is sent but only takes effect once served over HTTPS.
 - **Font** – Nunito via `next/font/google` (downloaded at build, self-hosted; no runtime requests).
+
+## Phase 1
+- **Max 6 children per family** – the display layouts in the spec go up to 6 (3×2).
+- **Delete family** removes the family and all its data (cascade) and deletes every guardian's
+  sessions. Guardian *accounts* remain (without a family) so they can log in and start over.
+  Confirmation requires typing the family name.
+- **Client IP is not trustworthy on the LAN** – `next start` passes a client-supplied
+  `X-Forwarded-For` through unchanged, so IP-based limits can be bypassed. In addition to
+  Better Auth's IP limit, sign-in is throttled **per e-mail address** (10 / 15 min, in-memory).
+  When hosted behind a real reverse proxy (phase 10), configure the proxy to overwrite the header.
+- **Onboarding** – revisiting `/onboarding` after finishing shows the "Koppla en skärm" step.
+  The pairing-code service was built in this phase because onboarding step 4 needs it.
+- **Task template CRUD** (settings) was built together with the settings page; the spec lists it in phase 4.
+- **Action errors** – server actions return `{ ok, data } | { ok: false, error: code }`; the client
+  maps codes to Swedish strings under `errors.*`. Unexpected errors are logged server-side only.
+- **Login redirect** – `?next=` is only honoured for same-site relative paths (`safeNextPath`).
