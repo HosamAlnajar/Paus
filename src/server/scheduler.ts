@@ -21,4 +21,5 @@ export function startScheduler() {
     }
   }, INTERVAL_MS);
   g.__pausScheduler.unref?.();
+  console.info("[scheduler] started (every 30 s)");
 }

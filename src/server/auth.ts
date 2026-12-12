@@ -7,6 +7,9 @@ import { rateLimit } from "@/lib/rate-limit";
 import { db } from "./db";
 import { appOrigins } from "@/lib/env";
 
+// Sign-up attempts per minute per IP. Only raised for the E2E suite (playwright.config.ts).
+const signUpPerMinute = Math.max(1, Number(process.env.AUTH_SIGNUP_LIMIT_PER_MIN) || 5);
+
 export const auth = betterAuth({
   appName: "Paus",
   secret: process.env.BETTER_AUTH_SECRET,
@@ -36,7 +39,7 @@ export const auth = betterAuth({
     max: 60,
     customRules: {
       "/sign-in/email": { window: 60, max: 5 },
-      "/sign-up/email": { window: 60, max: 5 },
+      "/sign-up/email": { window: 60, max: signUpPerMinute },
     },
   },
   hooks: {

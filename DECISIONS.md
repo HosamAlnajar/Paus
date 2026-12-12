@@ -75,3 +75,20 @@ Decisions made where PROJECT_SPEC.md was silent or had to be adapted.
   discover and conflicts with text selection on phones).
 - The red-tile "Röd" button opens the same task/note picker as the pause flow.
 - **Episode note** is allowed on yellow as well as red; it is only ever sent to guardians.
+
+## Phase 6
+- **`.env` is created on `npm install`** (`scripts/setup-env.mjs`, mode 0600) with random secrets and
+  the computer's LAN addresses in `APP_ORIGINS`, so a fresh clone works with
+  `npm install && npm run db:reset && npm run build && npm start`. An existing `.env` is never touched.
+- **Seed** creates "Familjen Demo" (Anna + Bo, children Ali and Bea, 3 stars, a display "Köket")
+  and prints the logins, a fresh pairing code and the display token. The demo password is random
+  per run unless `SEED_PASSWORD` is set (no password is stored in the repo).
+- **Rate limits for tests** – `AUTH_SIGNUP_LIMIT_PER_MIN`, `PAIRING_LIMIT_PER_IP` and
+  `PAIRING_LIMIT_GLOBAL` default to the spec values and are raised only in `playwright.config.ts`.
+  Test runs use fresh random secrets.
+- **No CAPTCHA / honeypot** on the public forms in the MVP: Cloudflare Turnstile needs an external
+  service and internet access, which conflicts with the local-only, no-cloud goal. Abuse is limited
+  by the rate limits above. Add Turnstile (verified server-side) when moving to real hosting (phase 10).
+- **SSE connection count** is not capped per user; acceptable for a single-household LAN demo,
+  should be capped before public hosting.
+- **Display star count** uses `role="img"` + `aria-label` so screen readers announce it.

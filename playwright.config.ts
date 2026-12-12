@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 3100;
@@ -24,9 +25,13 @@ export default defineConfig({
       DATABASE_URL: "file:./e2e.db",
       BETTER_AUTH_URL: `http://localhost:${PORT}`,
       APP_ORIGINS: `http://localhost:${PORT}`,
-      BETTER_AUTH_SECRET: "e2e-better-auth-secret-e2e-secret-123456",
-      PAUS_SECRET: "e2e-paus-secret-e2e-paus-secret",
-      PAUS_SKIP_SEED: "1",
+      // Fresh random secrets per run (throwaway e2e.db).
+      BETTER_AUTH_SECRET: randomBytes(32).toString("hex"),
+      PAUS_SECRET: randomBytes(32).toString("hex"),
+      // Many accounts are registered from one IP during the suite.
+      AUTH_SIGNUP_LIMIT_PER_MIN: "100",
+      PAIRING_LIMIT_PER_IP: "100",
+      PAIRING_LIMIT_GLOBAL: "100",
     },
   },
 });

@@ -95,6 +95,7 @@ export function DisplayTile({
 
       <div
         className={cn("flex items-center gap-2 font-bold", single ? "text-3xl" : "text-2xl")}
+        role="img"
         aria-label={t("display.stars", { count: child.starCount })}
         data-testid="star-count"
       >
