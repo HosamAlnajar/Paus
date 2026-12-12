@@ -141,7 +141,8 @@ export function StatusVisual({
 }: {
   theme: Theme;
   status: Status;
-  size?: number;
+  /** Pixel size; pass null to size it with CSS (className). */
+  size?: number | null;
   /** Accessible label; when omitted the visual is decorative. */
   label?: string;
   className?: string;
@@ -149,8 +150,8 @@ export function StatusVisual({
   return (
     <svg
       viewBox="0 0 100 100"
-      width={size}
-      height={size}
+      width={size ?? undefined}
+      height={size ?? undefined}
       className={className}
       role={label ? "img" : undefined}
       aria-label={label}

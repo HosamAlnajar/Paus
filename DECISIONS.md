@@ -38,3 +38,25 @@ Decisions made where PROJECT_SPEC.md was silent or had to be adapted.
 - **Action errors** – server actions return `{ ok, data } | { ok: false, error: code }`; the client
   maps codes to Swedish strings under `errors.*`. Unexpected errors are logged server-side only.
 - **Login redirect** – `?next=` is only honoured for same-site relative paths (`safeNextPath`).
+
+## Phase 2
+- **Event payloads per audience** – `publish()` takes a separate guardian and display payload;
+  an audience whose payload is `undefined` does not get the event. Display payloads are built by
+  `toDisplayChild()` (no note, no guardian names). Extra event types beyond the spec:
+  `child.removed`, `family.updated`, `family.deleted` (clients refetch / go to pairing).
+- **SSE streams re-check authorization on every heartbeat** (25 s): revoked displays and guardians
+  who lost their session/family are disconnected even if they missed the event.
+- **Pairing rate limit** – 5 attempts / 10 min per IP (spec) **plus** a global 30 / 10 min cap,
+  because the IP header is spoofable on the LAN (see phase 1). With 10⁶ codes and a 10-minute
+  lifetime this makes guessing infeasible; the trade-off is that a flood of bad attempts can delay
+  legitimate pairing for a few minutes.
+- **CSRF for display route handlers** – POST endpoints require an `Origin` that is one of
+  `APP_ORIGINS` or equals the request host. Server actions use Next.js' built-in origin check.
+- **Wake lock fallback** – no binary video asset is shipped; the fallback records ~1.5 s of a 16×16
+  canvas with `MediaRecorder` and loops it muted/inline (or plays the canvas stream directly).
+  This could not be verified on a real iPad; the one-time hint is shown whenever the Wake Lock API
+  is unavailable.
+- **Display layout** – 2 children split side by side in landscape (stacked in portrait); 5–6 use
+  3×2 in landscape and 2×3 in portrait.
+- The status domain, status/task/star services and their tests were written in this phase because
+  the display endpoints depend on them; the guardian UI for them follows in phases 3–5.

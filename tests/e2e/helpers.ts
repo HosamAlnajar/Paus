@@ -24,3 +24,16 @@ export async function onboard(page: Page, opts: { family: string; child: string;
   await page.getByRole("button", { name: "Lägg till barn" }).click();
   await expect(page.getByRole("heading", { name: "Koppla en skärm" })).toBeVisible();
 }
+
+/** From the guardian's onboarding display step (or settings), pairs a new display context. */
+export async function pairDisplay(guardian: Page, display: Page, name = "Köket") {
+  await guardian.getByRole("button", { name: /Visa kod|Ny kod/ }).first().click();
+  const pin = (await guardian.getByTestId("pairing-code").first().textContent())!.trim();
+  await display.goto("/display");
+  await expect(display).toHaveURL(/\/display\/pair/);
+  await display.getByLabel("Skriv in koden från appen").fill(pin);
+  await display.getByLabel("Namn på skärmen (valfritt)").fill(name);
+  await display.getByRole("button", { name: "Koppla" }).click();
+  await expect(display).toHaveURL(/\/display$/);
+  await expect(display.getByTestId("connection")).toHaveAttribute("data-state", "open");
+}

@@ -35,10 +35,39 @@
   "display": {
     "pair": {
       "title": "Koppla skärmen",
-      "code": "Skriv in koden från appen"
+      "code": "Skriv in koden från appen",
+      "name": "Namn på skärmen (valfritt)",
+      "namePlaceholder": "Köket",
+      "submit": "Koppla",
+      "help": "Gå till Inställningar → Skärmar i Paus-appen på telefonen och tryck på ”Visa kod”.",
+      "invalid": "Koden stämmer inte eller har gått ut. Be om en ny kod.",
+      "rateLimited": "För många försök. Vänta några minuter.",
+      "error": "Något gick fel. Försök igen."
     },
     "seeTasks": "Se uppgifter",
-    "back": "Tillbaka"
+    "back": "Tillbaka",
+    "fullscreen": "Helskärm",
+    "exitFullscreen": "Lämna helskärm",
+    "connection": {
+      "open": "Ansluten",
+      "connecting": "Ansluter…",
+      "reconnecting": "Tappade kontakten – försöker igen…"
+    },
+    "wakeHint": "Tips: ställ in skärmen på att aldrig släckas i surfplattans inställningar.",
+    "menu": {
+      "title": "Skärminställningar",
+      "unpair": "Koppla bort skärmen",
+      "unpairConfirm": "Koppla bort den här skärmen? Du behöver en ny kod för att koppla den igen.",
+      "close": "Stäng"
+    },
+    "empty": "Inga barn ännu. Lägg till barn i appen.",
+    "stars": "{count, plural, one {# stjärna} other {# stjärnor}}",
+    "readAloud": "Läs upp",
+    "waiting": "Väntar på en vuxen",
+    "approved": "Klart!",
+    "celebration": "Bra jobbat! Allt är bra igen.",
+    "newStar": "En ny stjärna!",
+    "tasksFor": "Uppgifter för {name}"
   },
   "landing": {
     "tagline": "Ett lugnare sätt att hantera svåra stunder.",
