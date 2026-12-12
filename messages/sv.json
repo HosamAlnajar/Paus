@@ -309,5 +309,42 @@
       "pending_approval": "Väntar på godkännande",
       "approved": "Godkänd"
     }
+  },
+  "privacy": {
+    "title": "Integritet",
+    "intro": "Paus är byggt för att samla in så lite som möjligt.",
+    "sections": [
+      {
+        "h": "Vad vi sparar",
+        "p": "För vuxna: namn, e-postadress och ett krypterat lösenord. För barn: förnamn eller smeknamn, vald figur och färg och – om du vill – födelseår. Vi sparar inga bilder på barnen."
+      },
+      {
+        "h": "Händelser",
+        "p": "När du sätter gult eller rött sparas tid, vem som startade och eventuella uppgifter. Privata anteckningar syns bara för vuxna i familjen och visas aldrig på skärmen."
+      },
+      {
+        "h": "Var datan finns",
+        "p": "I den här versionen ligger all data i en databasfil på datorn där Paus körs. Inget skickas till molntjänster, ingen analys och inga skript eller typsnitt från tredje part."
+      },
+      {
+        "h": "Skärmar",
+        "p": "En kopplad skärm får en slumpmässig nyckel i en kaka. Den kan bara läsa barnens status och markera uppgifter som klara. Du kan koppla bort en skärm när som helst."
+      },
+      {
+        "h": "Radera",
+        "p": "Under Inställningar kan du radera familjen. Då tas alla barn, all historik, alla skärmar och uppgifter bort, och alla vuxna loggas ut."
+      }
+    ],
+    "back": "Till startsidan"
+  },
+  "notFound": {
+    "title": "Sidan finns inte",
+    "text": "Vi hittade inte sidan du letade efter.",
+    "home": "Till startsidan"
+  },
+  "errorPage": {
+    "title": "Något gick fel",
+    "text": "Försök igen om en liten stund.",
+    "retry": "Försök igen"
   }
 }
