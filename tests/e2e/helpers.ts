@@ -15,8 +15,11 @@ export async function register(page: Page, name: string, email: string, next?: s
 }
 
 /** Registers a guardian, creates a family and a first child; ends on the dashboard. */
-export async function onboard(page: Page, opts: { family: string; child: string; name?: string }) {
-  await register(page, opts.name ?? "Anna", uniqueEmail("anna"));
+export async function onboard(
+  page: Page,
+  opts: { family: string; child: string; name?: string; email?: string },
+) {
+  await register(page, opts.name ?? "Anna", opts.email ?? uniqueEmail("anna"));
   await expect(page).toHaveURL(/\/onboarding/);
   await page.getByLabel("Familjens namn").fill(opts.family);
   await page.getByRole("button", { name: "Skapa familj" }).click();

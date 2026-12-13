@@ -12,7 +12,7 @@ import { Section } from "./section";
 
 type Item = { id: string; name: string; lastSeenAt: string | null };
 
-export function DisplaysSection({ items }: { items: Item[] }) {
+export function DisplaysSection({ items, now }: { items: Item[]; now: string }) {
   const t = useTranslations("displays");
   const format = useFormatter();
   const router = useRouter();
@@ -34,7 +34,7 @@ export function DisplaysSection({ items }: { items: Item[] }) {
                 <div className="font-semibold">{d.name}</div>
                 <div className="text-muted-foreground text-xs">
                   {t("lastSeen", {
-                    time: d.lastSeenAt ? format.relativeTime(new Date(d.lastSeenAt)) : t("never"),
+                    time: d.lastSeenAt ? format.relativeTime(new Date(d.lastSeenAt), new Date(now)) : t("never"),
                   })}
                 </div>
               </div>

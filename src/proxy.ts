@@ -30,7 +30,10 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   const hasSession = SESSION_COOKIES.some((c) => request.cookies.has(c));
-  if ((pathname.startsWith("/app") || pathname === "/onboarding") && !hasSession) {
+  if (
+    (pathname.startsWith("/app") || pathname === "/onboarding" || pathname.startsWith("/admin")) &&
+    !hasSession
+  ) {
     const url = new URL("/login", request.url);
     url.searchParams.set("next", pathname);
     return NextResponse.redirect(url);

@@ -25,6 +25,8 @@ model User {
 
   familyId String?
   family   Family? @relation(fields: [familyId], references: [id], onDelete: SetNull)
+  // "guardian" | "admin". Only set from the command line (npm run admin -- grant <email>).
+  role     String  @default("guardian")
 
   @@index([familyId])
   @@map("user")

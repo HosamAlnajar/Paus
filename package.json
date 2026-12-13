@@ -16,7 +16,9 @@
     "db:deploy": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
     "db:reset": "prisma migrate reset --force && tsx prisma/seed.ts",
-    "setup": "node scripts/setup-env.mjs"
+    "setup": "node scripts/setup-env.mjs",
+    "admin": "tsx scripts/admin.ts",
+    "start:tunnel": "next start -H 127.0.0.1"
   },
   "dependencies": {
     "@prisma/adapter-better-sqlite3": "^7.10.1",

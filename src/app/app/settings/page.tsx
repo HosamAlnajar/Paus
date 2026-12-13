@@ -53,6 +53,7 @@ export default async function SettingsPage() {
         }))}
       />
       <DisplaysSection
+        now={new Date().toISOString()}
         items={displays.map((d) => ({
           id: d.id,
           name: d.name,

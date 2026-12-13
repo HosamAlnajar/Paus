@@ -51,7 +51,10 @@ Pass `SEED_PASSWORD=...` to choose the demo password. To start without demo data
    top-left corner for 3 seconds.
 6. Try it: press **Jag behöver en paus** on the phone, breathe, choose *Röd* with two tasks.
    Tap **Klar!** on the tablet, approve on the phone, and watch the celebration. Give a ⭐.
-7. A second guardian: *Inställningar → Bjud in din partner* creates a one-time link (7 days).
+7. **Admin page** (who has registered): make your own account admin on the host computer with
+   `npm run admin -- grant you@example.com`, then open `/admin` (an "Admin" link also appears in
+   the menu). `npm run admin -- list` / `revoke <email>` manage it. Restart is not needed.
+8. A second guardian: *Inställningar → Bjud in din partner* creates a one-time link (7 days).
 
 ### Plain HTTP on the LAN – known limitations
 Over `http://<lan-ip>` browsers are not in a "secure context", so:
@@ -62,9 +65,32 @@ Over `http://<lan-ip>` browsers are not in a "secure context", so:
 - **Copy to clipboard** falls back to selecting the invite link so you can copy it manually.
 - **Vibration** on the pause button is optional (not supported on iOS).
 
-Optional, for showing the demo to someone outside your network: a free HTTPS tunnel such as
-`cloudflared tunnel --url http://localhost:3000` (add the tunnel URL to `APP_ORIGINS` and
-`BETTER_AUTH_URL`). Not required for the home demo.
+### Testing over the internet with Cloudflare Tunnel (free, HTTPS)
+The app keeps running on your computer; Cloudflare gives it a temporary `https://…trycloudflare.com`
+address. HTTPS also enables Wake Lock and clipboard. (Running Paus *on* Cloudflare Workers/Pages
+is not possible without a rewrite: it uses a local SQLite file, an in-memory event bus and a timer.)
+
+1. Install: `brew install cloudflared` (macOS) – or see Cloudflare's docs for Windows/Linux.
+2. Start the tunnel in its own terminal and copy the printed URL:
+   `cloudflared tunnel --url http://localhost:3000`
+3. Edit `.env` (replace the URL with yours):
+   ```
+   APP_ORIGINS="http://localhost:3000,https://abc-def.trycloudflare.com"
+   BETTER_AUTH_URL="https://abc-def.trycloudflare.com"
+   TRUSTED_IP_HEADER="cf-connecting-ip"
+   ```
+4. `npm run build` (once), then `npm run start:tunnel` – this listens on `127.0.0.1` only, so the
+   app is reachable **only through the tunnel** and the `cf-connecting-ip` header cannot be spoofed
+   from your LAN.
+5. Open the tunnel URL on the phone and `<tunnel URL>/display` on the tablet.
+
+Quick-tunnel URLs change every time `cloudflared` restarts: update `.env` and restart the app
+(no rebuild needed). When you are done, stop `cloudflared` and restore `.env`
+(`BETTER_AUTH_URL="http://localhost:3000"`, remove `TRUSTED_IP_HEADER`) for LAN use again.
+
+**Note:** anyone who has the URL can open the app and register an account (there is no CAPTCHA
+or e-mail verification yet). Keep the tunnel running only while testing, share the URL only with
+testers, and use `/admin` to see who has registered.
 
 ### Why not GitHub Pages?
 GitHub Pages serves static files only. Paus needs a server (login, a database and real-time sync

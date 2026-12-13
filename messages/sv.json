@@ -129,7 +129,8 @@
     "home": "Hem",
     "settings": "Inställningar",
     "logout": "Logga ut",
-    "skipToContent": "Hoppa till innehållet"
+    "skipToContent": "Hoppa till innehållet",
+    "admin": "Admin"
   },
   "auth": {
     "loginTitle": "Logga in",
@@ -333,6 +334,10 @@
       {
         "h": "Radera",
         "p": "Under Inställningar kan du radera familjen. Då tas alla barn, all historik, alla skärmar och uppgifter bort, och alla vuxna loggas ut."
+      },
+      {
+        "h": "Administratör",
+        "p": "Den som driftar Paus kan se vilka konton som finns (namn, e-post, när kontot skapades och familjens namn) och hur många barn och skärmar varje familj har. Barnens namn, anteckningar och händelser visas inte."
       }
     ],
     "back": "Till startsidan"
@@ -346,5 +351,33 @@
     "title": "Något gick fel",
     "text": "Försök igen om en liten stund.",
     "retry": "Försök igen"
+  },
+  "admin": {
+    "title": "Admin",
+    "intro": "Översikt över konton och familjer. Barnens namn, anteckningar och händelser visas inte här.",
+    "totals": {
+      "users": "Konton",
+      "newUsers": "Nya senaste 7 dagarna",
+      "families": "Familjer",
+      "children": "Barn",
+      "displays": "Kopplade skärmar"
+    },
+    "users": "Konton",
+    "families": "Familjer",
+    "empty": "Inga ännu.",
+    "col": {
+      "name": "Namn",
+      "email": "E-post",
+      "created": "Skapat",
+      "family": "Familj",
+      "lastActive": "Senast aktiv",
+      "guardians": "Vuxna",
+      "children": "Barn",
+      "displays": "Skärmar"
+    },
+    "noFamily": "Ingen familj än",
+    "never": "–",
+    "adminBadge": "admin",
+    "back": "Till appen"
   }
 }

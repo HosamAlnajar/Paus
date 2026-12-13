@@ -17,7 +17,23 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
 ];
 
+// Hosts from APP_ORIGINS (e.g. a Cloudflare Tunnel URL) that may call Server Actions.
+const appHosts = (process.env.APP_ORIGINS ?? "")
+  .split(",")
+  .map((o) => o.trim())
+  .filter(Boolean)
+  .flatMap((o) => {
+    try {
+      return [new URL(o).host];
+    } catch {
+      return [];
+    }
+  });
+
 const nextConfig: NextConfig = {
+  experimental: {
+    serverActions: { allowedOrigins: appHosts },
+  },
   poweredByHeader: false,
   serverExternalPackages: ["better-sqlite3"],
   // Allow the dev server to be used from phone/tablet on the LAN.

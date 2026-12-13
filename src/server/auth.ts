@@ -27,6 +27,8 @@ export const auth = betterAuth({
     additionalFields: {
       // Set only by server code (createFamily / acceptInvite), never from sign-up input.
       familyId: { type: "string", required: false, input: false },
+      // Never settable through the API; only via `npm run admin`.
+      role: { type: "string", required: false, input: false, defaultValue: "guardian" },
     },
   },
   session: {
@@ -56,6 +58,10 @@ export const auth = betterAuth({
       }
     }),
   },
+  // Behind Cloudflare Tunnel set TRUSTED_IP_HEADER=cf-connecting-ip (see README).
+  ...(process.env.TRUSTED_IP_HEADER
+    ? { advanced: { ipAddress: { ipAddressHeaders: [process.env.TRUSTED_IP_HEADER.trim().toLowerCase()] } } }
+    : {}),
   telemetry: { enabled: false },
   plugins: [nextCookies()],
 });

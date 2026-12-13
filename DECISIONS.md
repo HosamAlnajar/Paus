@@ -92,3 +92,21 @@ Decisions made where PROJECT_SPEC.md was silent or had to be adapted.
 - **SSE connection count** is not capped per user; acceptable for a single-household LAN demo,
   should be capped before public hosting.
 - **Display star count** uses `role="img"` + `aria-label` so screen readers announce it.
+
+## Admin page (after MVP)
+- `/admin` lists accounts (name, e-mail, created, family, last active) and per-family counts.
+  It deliberately shows **no** children's names, notes, episodes or stars.
+- **Admin is a DB role set only from the command line** (`npm run admin -- grant <email>`), never
+  by e-mail allow-list: e-mail is not verified in the MVP, so anyone could register an allow-listed
+  address first. `role` is a Better Auth additional field with `input: false`.
+- Non-admins get a **404** (the page's existence is not revealed); signed-out users go to login.
+- The privacy page mentions what the admin can see.
+
+## Cloudflare Tunnel for testing
+- Testing over the internet uses a **Cloudflare quick tunnel** to the local server instead of
+  deploying to Workers/Pages (which would need D1, Durable Objects and a rewrite of SSE/scheduler).
+- `experimental.serverActions.allowedOrigins` is built from `APP_ORIGINS` (read at `next start`,
+  verified: no rebuild needed when the tunnel URL changes; other origins are still rejected).
+- `TRUSTED_IP_HEADER=cf-connecting-ip` makes rate limits (ours and Better Auth's) use Cloudflare's
+  client IP. It is only trustworthy together with `npm run start:tunnel`, which binds to 127.0.0.1
+  so nobody can reach the server directly and forge the header.

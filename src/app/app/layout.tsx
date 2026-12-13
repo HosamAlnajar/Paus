@@ -6,7 +6,7 @@ import { LogoutButton } from "@/components/guardian/logout-button";
 export const dynamic = "force-dynamic";
 
 export default async function AppLayout({ children }: LayoutProps<"/app">) {
-  await requireFamily();
+  const guardian = await requireFamily();
   const t = await getTranslations("nav");
   return (
     <div className="flex min-h-dvh flex-col">
@@ -30,6 +30,11 @@ export default async function AppLayout({ children }: LayoutProps<"/app">) {
           >
             {t("settings")}
           </Link>
+          {guardian.role === "admin" && (
+            <Link href="/admin" className="hover:bg-muted rounded-lg px-3 py-3 text-sm font-semibold">
+              {t("admin")}
+            </Link>
+          )}
           <LogoutButton label={t("logout")} />
         </nav>
       </header>

@@ -18,8 +18,16 @@ export function isSameOrigin(request: Request): boolean {
   }
 }
 
-/** Best-effort client IP (spoofable on the LAN; see DECISIONS.md). */
+/**
+ * Client IP. With TRUSTED_IP_HEADER (e.g. "cf-connecting-ip" behind Cloudflare Tunnel, with the
+ * server bound to 127.0.0.1) the header is set by the proxy and trustworthy. Otherwise this is a
+ * best-effort, spoofable X-Forwarded-For value (see DECISIONS.md).
+ */
 export function clientIp(request: Request): string {
+  const trusted = process.env.TRUSTED_IP_HEADER?.trim().toLowerCase();
+  if (trusted) {
+    return request.headers.get(trusted)?.trim().slice(0, 64) || "unknown";
+  }
   const xff = request.headers.get("x-forwarded-for");
   return xff?.split(",")[0]?.trim().slice(0, 64) || "unknown";
 }
