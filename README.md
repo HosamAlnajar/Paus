@@ -13,7 +13,7 @@ This is a prototype that runs on **your own computer and home Wi-Fi**. No cloud 
 See `PROJECT_SPEC.md` for the product spec and `DECISIONS.md` for implementation decisions.
 
 ## Requirements
-- Node.js 20.9+ (22 LTS or newer recommended) and npm
+- Node.js 22.12+ or 24 LTS (check with `node -v`) and npm
 - A computer, a phone and a tablet on the **same Wi-Fi**
 
 ## Quick start (demo)
