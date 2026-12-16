@@ -21,7 +21,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="sv" className={`${nunito.variable} h-full antialiased`}>
+    // suppressHydrationWarning: browser extensions (e.g. analytics opt-out add-ons) add attributes
+    // to <html> before React hydrates. Only affects this element's own attributes.
+    <html lang="sv" className={`${nunito.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>
           {children}

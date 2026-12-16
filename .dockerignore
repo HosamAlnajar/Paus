@@ -1,0 +1,20 @@
+# Only what the build needs; secrets, databases and local state never enter the image.
+.git
+node_modules
+.next
+.env*
+!.env.example
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+src/generated
+coverage
+test-results
+playwright-report
+tests
+paus-sk*
+video-manus-*
+deploy
+*.tsbuildinfo
+.DS_Store

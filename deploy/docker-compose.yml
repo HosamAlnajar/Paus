@@ -1,0 +1,23 @@
+# Paus on the DagoCal VPS (see DEPLOY.md). On the server: /srv/paus/docker-compose.yml, next to .env.
+# No published ports: DagoCal's Caddy reaches the container as "paus:3000" on DagoCal's network,
+# so the app is only reachable through Cloudflare -> Caddy.
+name: paus
+
+services:
+  paus:
+    image: paus-app:local
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - paus-data:/data
+    networks:
+      - dagocal
+    mem_limit: 512m
+
+volumes:
+  paus-data:
+
+networks:
+  dagocal:
+    external: true
+    name: dagocal_default

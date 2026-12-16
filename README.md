@@ -92,6 +92,10 @@ Quick-tunnel URLs change every time `cloudflared` restarts: update `.env` and re
 or e-mail verification yet). Keep the tunnel running only while testing, share the URL only with
 testers, and use `/admin` to see who has registered.
 
+### Test deployment on a VPS (Docker)
+See `DEPLOY.md` (Swedish): Paus as a Docker container on the DagoCal VPS at `paus.dagocal.com`,
+behind Cloudflare and Caddy.
+
 ### Why not GitHub Pages?
 GitHub Pages serves static files only. Paus needs a server (login, a database and real-time sync
 between the phone and the tablet), so it cannot run there. Pages could later host the landing page.
